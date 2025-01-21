@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 #SBATCH --job-name=test       ## Name of the job.
 #SBATCH -A class-ecoevo283    ## CHANGE account to charge 

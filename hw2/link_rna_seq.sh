@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 SourceDir="/data/class/ecoevo283/public/Bioinformatics_Course/RNAseq"
 DestDir="/data/homezvol1/renl6/ee283/raw_data/RNAseq"
 Labels="RNAseq384_SampleCoding.txt"
@@ -22,14 +24,14 @@ do
     src_sheet=$(dirname "$src_read1")/SampleSheet.csv
 
     # create the symlink name plus path
-    dst_read1="$DestDir/${sample}_R1.fastq.gz"
-    dst_read2="$DestDir/${sample}_R2.fastq.gz"
-    dst_sheet="$DestDir/${sample}_SampleSheet.csv"
+    dst_read1=$DestDir/${sample}_R1.fastq.gz
+    dst_read2=$DestDir/${sample}_R2.fastq.gz
+    dst_sheet=$DestDir/${sample}_SampleSheet.csv
 
     # make the symlink
-    ln -s $src_read1 $dst_read1
-    ln -s $src_read2 $dst_read2
-    ln -s $src_sheet $dst_sheet
+    ln -s "$src_read1" "$dst_read1"
+    ln -s "$src_read2" "$dst_read2"
+    ln -s "$src_sheet" "$dst_sheet"
 
     # complete
     echo "Done linking $(basename $src_read1)"
