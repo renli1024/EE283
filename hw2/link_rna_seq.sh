@@ -40,5 +40,3 @@ do
     i+=1
 
 done < $SourceDir/$Labels
-
-find raw_data/ -type f | wc -l
