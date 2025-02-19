@@ -9,13 +9,13 @@
 #SBATCH --error=log/slurm-%J.log    ## error log file
 #SBATCH --output=log/slurm-%J.log   ## output log file
 
-SourceDir="/data/class/ecoevo283/public/Bioinformatics_Course/DNAseq"
-DestDir="/pub/renl6/ee283/data/DNAseq"
+SourceDir=/pub/renl6/ee283/data_raw/DNAseq
+DestDir=/pub/renl6/ee283/data/DNAseq
 
 # iterate over raw data files and make symlinks
 for f in $SourceDir/*
 do
-    ff=$(basename "$f")
+    ff=$(basename $f)
     echo "Processing $ff file..." 
-    ln -s "$SourceDir/$ff" "$DestDir/$ff"
+    ln -s $SourceDir/$ff $DestDir/$ff
 done

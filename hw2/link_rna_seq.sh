@@ -10,9 +10,9 @@
 #SBATCH --output=log/slurm-%J.log   ## output log file
 
 
-SourceDir="/data/class/ecoevo283/public/Bioinformatics_Course/RNAseq"
-DestDir="/pub/renl6/ee283/data/RNAseq"
-Labels="RNAseq384_SampleCoding.txt"
+SourceDir=/pub/renl6/ee283/data_raw/RNAseq
+DestDir=/pub/renl6/ee283/data/RNAseq
+Labels=RNAseq384_SampleCoding.txt
 
 declare -i i=0
 while read line
@@ -32,9 +32,9 @@ do
     TissueCode=$(echo $line | cut -f 10 -d " ")
     Replicate=$(echo $line | cut -f 11 -d " ")
     
-    DataDir="$SourceDir/RNAseq384plex_flowcell01"
-    src_read1=$(find "$DataDir" -type f -iname "${sample}_*_R1_001.fastq.gz")
-    src_read2=$(find "$DataDir" -type f -iname "${sample}_*_R2_001.fastq.gz")
+    DataDir=$SourceDir/RNAseq384plex_flowcell01
+    src_read1=$(find $DataDir -type f -iname "${sample}_*_R1_001.fastq.gz")
+    src_read2=$(find $DataDir -type f -iname "${sample}_*_R2_001.fastq.gz")
     src_sheet=$(dirname "$src_read1")/SampleSheet.csv
 
     # create the symlink name plus path
@@ -43,9 +43,9 @@ do
     dst_sheet=$DestDir/${RILcode}_${TissueCode}_${Replicate}_SampleSheet.csv
 
     # make the symlink
-    ln -s "$src_read1" "$dst_read1"
-    ln -s "$src_read2" "$dst_read2"
-    ln -s "$src_sheet" "$dst_sheet"
+    ln -sf $src_read1 $dst_read1
+    ln -sf $src_read2 $dst_read2
+    ln -sf $src_sheet $dst_sheet
 
     # complete
     echo "Done linking $(basename $src_read1)"

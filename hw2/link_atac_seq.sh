@@ -10,14 +10,14 @@
 #SBATCH --output=log/slurm-%J.log   ## output log file
 
 
-SourceDir="/data/class/ecoevo283/public/Bioinformatics_Course/ATACseq"
-DestDir="/pub/renl6/ee283/data/ATACseq"
-Labels="README.ATACseq.txt"
+SourceDir=/pub/renl6/ee283/data_raw/ATACseq
+DestDir=/pub/renl6/ee283/data/ATACseq
+Labels=README.ATACseq.txt
 
 while read line
 do
     # not file line, skip
-    if [[ ${line:0:1} != 'P' ]]
+    if [[ ${line:0:1} != "P" ]]
     then
         continue
     fi
@@ -30,16 +30,16 @@ do
     bioRep=$(echo $line | cut -f4 -d " ")
 
     # src files
-    src_read1=$(find "$SourceDir/" -type f -iname "*_${barcode}_R1.fq.gz")
-    src_read2=$(find "$SourceDir/" -type f -iname "*_${barcode}_R2.fq.gz")
+    src_read1=$(find $SourceDir -type f -iname "*_${barcode}_R1.fq.gz")
+    src_read2=$(find $SourceDir -type f -iname "*_${barcode}_R2.fq.gz")
     
     # create the symlink name plus path
     dst_read1=$DestDir/${genotype}_${tissue}_${bioRep}_R1.fq.gz
     dst_read2=$DestDir/${genotype}_${tissue}_${bioRep}_R2.fq.gz
     
     # make the symlink
-    ln -s "$src_read1" "$dst_read1"
-    ln -s "$src_read2" "$dst_read2"
+    ln -s $src_read1 $dst_read1
+    ln -s $src_read2 $dst_read2
 
     echo "Done linking $(basename $src_read1)"
     echo "Done linking $(basename $src_read2)"
