@@ -72,7 +72,7 @@ gatk HaplotypeCaller -R $ref -I $sample_dedup -O $sample_vcf --minimum-mapping-q
 echo
 echo "Done!"
 ```
-- Then we combine each sample's GVCF result together by invoking gatk `CombineGVCFs` command, then re-split the merged results by chromosome arms. The script is as below: 
+- Then we combine each strain's GVCF results together by invoking gatk `CombineGVCFs` command, then re-split the merged results by chromosome arms. The script is as below: 
 ```sh
 #!/usr/bin/env bash
 
@@ -137,7 +137,7 @@ echo "Done!"
 ```
 
 # Problem 2
-- In this problem, I follow the class document's QC instructions to do filtering to Problem 1's results, which include three parts: 1. filter low quality variants with criteria like strand bias, mapping quality, read position, etc; 2. filter variants based on individual quality like FMT/DP, FMT/GQ; 3. filter variants based on whether close to each other, whether are multiallelic, etc. The specific code is as following: 
+- In this problem, I follow the class document's QC instructions to do filtering to Problem 1's results, which include three parts: 1. filter low quality variants with criteria like strand bias, mapping quality, read position, etc; 2. filter variants based on individual quality like FMT/DP, FMT/GQ; 3. filter SNPs based on whether are close to indels, whether are multiallelic, etc. The corresponding code is as below: 
 ```sh
 #!/usr/bin/env bash
 
@@ -318,10 +318,10 @@ Extract SNPs: snps
 SN	0	number of SNPs:	386
 SN	0	number of indels:	0
 ```
-- We could see that the most influential QC step is step 1, which excelue around 80%~90% records, which I guess should be kind of too strict? However variant calling is not my resarch field and I'm not sure about the raw data quality. Hence may 80% still be a resonable rate. 
+- We could see that the most influential QC step is step 1, which excelue around 80%~90% records, which I guess should be kind of too strict? Or maybe the data quality is not so good, hence 80% may still be a resonable rate. 
 
 # Problem 3 & 4
-- For problem 3, we use vcftools's `--012` format to output a genotype matrix of each strain, the output includes three files: `xx.012` (genotype matrix), `xx.012.indv` (individual info) and `xx.012.pos` (genotype position info). The code is as below: 
+- For problem 3, we use vcftools's to select out X chromosome's 1~1M region and apply `--012` option to output a individual vs genotype matrix. The outputs include three files which are: `xx.012` (genotype matrix), `xx.012.indv` (individual info) and `xx.012.pos` (genotype position info). The code is as below: 
 ```sh
 #!/usr/bin/env bash
 
@@ -348,4 +348,4 @@ x_genotypes=$out_dir/genotypes.X
 vcftools --gzvcf $x_variants --chr X --from-bp 1 --to-bp 1000000 --out $x_genotypes --012
 ```
 
-- Then we use R to visualize problem 3 and select out homozygous genotypes for problem 4. The code and results can be seen in another jupyter notebook file called `problem_3_4.ipynb`.
+- Then we use R to visualize problem 3 and select out homozygous genotypes to visualize problem 4. The code and results can be seen in another jupyter notebook file called `hw5_p3_p4.ipynb`.
