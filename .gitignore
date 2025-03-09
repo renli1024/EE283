@@ -6,4 +6,6 @@ hw4/spades_test
 hw4/SPAdes-4.0.0-Linux
 hw4_single/
 hw5/problem*
+hw6/problem*
 test.sh
+.ipynb_checkpoints
