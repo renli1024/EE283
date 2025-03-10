@@ -7,5 +7,10 @@ hw4/SPAdes-4.0.0-Linux
 hw4_single/
 hw5/problem*
 hw6/problem*
+hw6/hw6.ipynb
+hw7/problem*
 test.sh
 .ipynb_checkpoints
+.RData
+run.sh
+.Rhistory
