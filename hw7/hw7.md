@@ -66,7 +66,7 @@ featureCounts $bam_names -p -T 8 -t exon -g gene_id -Q 30 -F GTF -a $gtf -o $dat
 ```
 
 # Problem 2 & 3
-In this problem, we first extract out the subred counting results, and then use DESeq2 package to model the gene differential expression pattern (includign foldchange and pvalue), then we use a set of plot package to visualize the results. The code is as below: 
+In this problem, we first extract out the `subread` counting results, and then use `DESeq2` package to model the gene differential expression pattern (including fold-change and pvalue), then we use a set of plot packages to visualize the results. The code and plots are as below: 
 ```r
 library( "DESeq2" )
 library( "gplots" )
@@ -183,7 +183,7 @@ ggplot(res_df, aes(x = log2FoldChange, y = -log10(padj), color = Significance)) 
   <img src="figs/5_gene_cluster_heatmap.png" alt="gene_cluster_heatmap" width="800">
 </div> 
 
-- vocano plot: 
+- volcano plot: 
 <div align="center">
   <img src="figs/6_vocano_plot.png" alt="vocano_plot" width="800">
 </div> 
