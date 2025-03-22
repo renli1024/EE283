@@ -32,7 +32,7 @@ my_model1 = function(df){
     # print(n_distinct(df$treat))
     # print(n_distinct(df$founder))
     # print(n_distinct(df$freq))
-    # filter our 1 factor level variables (or will cause error for lm model)
+    # filter out 1 factor level variables (or will cause error for lm model)
     if ((n_distinct(df$treat)==1) | (n_distinct(df$founder)==1) | n_distinct(df$freq)==1){
       return(NA)
     }
